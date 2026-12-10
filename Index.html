@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1610" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FairwayPro" />
+  <title>Fairway Mastery Academy — GPS Caddie, Shot Tracker & Scorecard</title>
+  <link id="pwaManifest" rel="manifest" />
+  <style>
+    :root {
+      --bg: #0b1610;
+      --surface: #12241a;
+      --surface-2: #183023;
+      --border: #2a4f3b;
+      --text: #f1f7f3;
+      --muted: #9eb8a8;
+      --gold: #f5c518;
+      --gold-dim: rgba(245, 197, 24, 0.14);
+      --green: #2ecc71;
+      --green-dim: rgba(46, 204, 113, 0.14);
+      --red: #ff5c5c;
+      --red-dim: rgba(255, 92, 92, 0.14);
+      --blue: #4ea8de;
+      --blue-dim: rgba(78, 168, 222, 0.14);
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #163022 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 22, 16, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+    }
+    .header-inner {
+      max-width: 1240px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #d99b00);
+      color: #0b1610; font-weight: 900; display: grid; place-items: center; font-size: 18px;
+    }
+    .brand h1 { font-size: 1.12rem; }
+    .brand span { font-size: 0.76rem; color: var(--muted); display: block; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn:hover { color: var(--text); border-color: var(--gold); }
+    .nav-btn.active { background: var(--gold); color: #0b1610; border-color: var(--gold); }
+    main { max-width: 1240px; margin: 0 auto; padding: 20px 18px 60px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .section-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 16px;
+    }
+    .section-header h2 { font-size: 1.4rem; color: var(--gold); }
+    .section-header p { color: var(--muted); font-size: 0.9rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.03rem; margin-bottom: 6px; color: #fff; }
+    .card-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .pill {
+      display: inline-block; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    }
+    .pill-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(245,197,24,0.3); }
+    .pill-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(46,204,113,0.3); }
+    .pill-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,92,92,0.3); }
+    .pill-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(78,168,222,0.3); }
+    .btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 13px; border-radius: 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--gold); }
+    .btn-gold { background: var(--gold); color: #0b1610; border-color: var(--gold); }
+    .btn-green { background: var(--green); color: #06140c; border-color: var(--green); }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-blue { background: var(--blue); color: #06131c; border-color: var(--blue); }
+    .btn-sm { padding: 5px 9px; font-size: 0.76rem; }
+    input, select, textarea {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 10px; font-size: 0.88rem; width: 100%;
+    }
+    .pace-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 11px; padding: 11px; text-align: center; }
+    .stat-box .val { font-size: 1.38rem; font-weight: 800; color: var(--gold); }
+    .stat-box .lbl { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+    .alert-banner { padding: 11px 14px; border-radius: 11px; margin-bottom: 12px; font-size: 0.86rem; }
+    .alert-warn { background: var(--gold-dim); border: 1px solid var(--gold); color: #ffe885; }
+    .alert-danger { background: var(--red-dim); border: 1px solid var(--red); color: #ffb3b3; }
+    .alert-ok { background: var(--green-dim); border: 1px solid var(--green); color: #a7f3c8; }
+    .alert-blue { background: var(--blue-dim); border: 1px solid var(--blue); color: #bce3fa; }
+    .scorecard-table-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px 7px; border-bottom: 1px solid var(--border); text-align: center; }
+    th { background: var(--surface-2); color: var(--gold); }
+    .beat-dots { display: flex; justify-content: center; gap: 14px; margin: 16px 0; }
+    .beat-dot {
+      width: 50px; height: 50px; border-radius: 50%; background: var(--surface-2);
+      border: 2px solid var(--border); display: grid; place-items: center; font-weight: 800;
+    }
+    .beat-dot.active-back { background: var(--gold); color: #0b1610; transform: scale(1.14); }
+    .beat-dot.active-hit { background: var(--green); color: #06140c; transform: scale(1.22); }
+    .camera-stage {
+      position: relative; width: 100%; max-width: 540px; aspect-ratio: 4/3;
+      background: #060d09; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 10px auto;
+    }
+    .camera-stage video { width: 100%; height: 100%; object-fit: cover; }
+    .camera-overlay-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .lesson-card { display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .lesson-card.completed { border-color: var(--green); }
+    .lesson-bullets { padding-left: 18px; color: #dce8e0; font-size: 0.86rem; }
+    .quiz-option {
+      display: block; width: 100%; text-align: left; margin-bottom: 8px; padding: 10px 13px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer;
+    }
+    .quiz-option.correct { background: var(--green-dim); border-color: var(--green); }
+    .quiz-option.wrong { background: var(--red-dim); border-color: var(--red); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-badge">⛳</div>
+      <div>
+        <h1>Fairway Mastery Academy <span class="pill pill-gold" style="margin-left:5px;">v4.0 PWA</span></h1>
+        <span>Live Round + Shot Tracker • Past Rounds & Practice History • JSON Backup • GPS Caddie</span>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <button class="nav-btn active" data-tab="live">🏌️ Live Round</button>
+      <button class="nav-btn" data-tab="history">📊 Past Rounds & Training</button>
+      <button class="nav-btn" data-tab="bag">📍 Course & My Bag</button>
+      <button class="nav-btn" data-tab="tempo">⏱️ Tempo & 5s Timer</button>
+      <button class="nav-btn" data-tab="camera">📷 Swing Camera</button>
+      <button class="nav-btn" data-tab="caddie">🧭 Miss & Lie</button>
+      <button class="nav-btn" data-tab="curriculum">📚 55 Lessons</button>
+      <button class="nav-btn" data-tab="quiz">🏆 Quiz</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== TAB 1: LIVE ROUND & TRACK MY SHOT ==================== -->
+  <section id="tab-live" class="tab-panel active">
+    <div class="section-header">
+      <div>
+        <h2>Live Round Scorecard & "Track My Shot" GPS</h2>
+        <p id="activeCourseBanner">Course: Custom / Unselected — Tap "Find My Course (GPS)" to auto-detect.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button class="btn btn-blue" onclick="detectCourseOSM()">📡 Find My Course (GPS)</button>
+        <select id="goalSelect" style="width:auto;" onchange="renderRoundDashboard()">
+          <option value="100">Goal: Break 100</option>
+          <option value="90" selected>Goal: Break 90</option>
+          <option value="80">Goal: Break 80</option>
+          <option value="75">Goal: Break 75</option>
+        </select>
+        <button class="btn btn-gold" onclick="archiveAndResetRound()">Finish & Archive Round</button>
+      </div>
+    </div>
+
+    <div id="liveAlerts"></div>
+
+    <!-- TRACK MY SHOT WIDGET -->
+    <div class="card" style="margin-bottom:16px;border-color:var(--blue);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h3>🎯 Track My Shot (Live GPS Distance Logger)</h3>
+          <p class="card-sub" style="margin-bottom:0;" id="shotTrackerStatus">Stand at your ball before hitting, select your club, and tap "Start Shot".</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="shotTrackerClub" style="width:auto;"></select>
+          <button class="btn btn-blue" id="startShotBtn" onclick="startShotTracking()">📍 Start Shot</button>
+          <button class="btn btn-green" id="markBallBtn" onclick="finishShotTracking()" disabled>🏁 Mark Ball & Save Yardage</button>
+        </div>
+      </div>
+      <div id="shotLogList" style="margin-top:10px;font-size:0.83rem;color:var(--muted);"></div>
+    </div>
+
+    <div class="pace-bar" id="roundSummaryBar"></div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>Log Hole (<span id="activeHoleTitle">Hole 1</span>)</h3>
+        <p class="card-sub" id="holeStrategyHint">Par 4 Strategy: Aim middle of fairway. Avoid hero shots.</p>
+        <div class="grid-4" style="margin-bottom:10px;">
+          <div>
+            <label style="font-size:0.74rem;color:var(--muted);">Hole #</label>
+            <select id="holeNumInput" onchange="loadHoleForm()"></select>
+          </div>
+          <div>
+            <label style="font-size:0.74rem;color:var(--muted);">Par</label>
+            <select id="holeParInput" onchange="updateHoleStrategyHint()">
+              <option value="3">Par 3</option>
+              <option value="4" selected>Par 4</option>
+              <option value="5">Par 5</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.74rem;color:var(--muted);">Strokes</label>
+            <input type="number" id="holeScoreInput" min="1" max="15" value="4" />
+          </div>
+          <div>
+            <label style="font-size:0.74rem;color:var(--muted);">Putts</label>
+            <input type="number" id="holePuttsInput" min="0" max="8" value="2" />
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom:12px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;">
+            <input type="checkbox" id="holeFirInput" style="width:auto;" /> Fairway (FIR)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;">
+            <input type="checkbox" id="holeGirInput" style="width:auto;" /> Green in Reg (GIR)
+          </label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;">
+            <input type="checkbox" id="holeShortInput" style="width:auto;" /> Missed Short
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-green" onclick="saveHoleScore()">Save Hole & Next →</button>
+          <button class="btn" onclick="useHeroShot()">🦸 Hero Shot (<span id="heroCountText">0/1</span>)</button>
+          <button class="btn" onclick="saveCurrentToMyCourses()">💾 Save Course Layout</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🩺 Personalized Post-Round Diagnostics</h3>
+        <p class="card-sub">Auto-routes you to the exact drill based on your live round leaks.</p>
+        <div id="diagnosticOutput"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>18-Hole Live Scorecard</h3>
+      <div class="scorecard-table-wrap">
+        <table>
+          <thead>
+            <tr><th>Hole</th><th>Par</th><th>Score</th><th>+/-</th><th>Putts</th><th>FIR</th><th>GIR</th><th>Short?</th><th>Edit</th></tr>
+          </thead>
+          <tbody id="scorecardBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: PAST ROUNDS & TRAINING HISTORY ==================== -->
+  <section id="tab-history" class="tab-panel">
+    <div class="section-header">
+      <div>
+        <h2>Past Golf Rounds & Training Session History</h2>
+        <p>Track multi-round scoring trends, FIR/GIR/Putting averages, logged practice sessions, and export/import backups.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="exportAllData()">⬇ Export JSON Backup</button>
+        <label class="btn" style="cursor:pointer;">
+          ⬆ Import Backup <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importAllData(event)" />
+        </label>
+      </div>
+    </div>
+
+    <div class="pace-bar" id="careerStatsBar"></div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>📝 Log Practice / Training Session</h3>
+        <p class="card-sub">Record your 50-ball range routines, putting drills, or tempo sessions.</p>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div>
+            <label style="font-size:0.74rem;color:var(--muted);">Session Type</label>
+            <select id="trainTypeInput">
+              <option value="50-Ball Purposeful Range Routine">50-Ball Purposeful Range Routine</option>
+              <option value="20-Min Pre-Round Warm-Up">20-Min Pre-Round Warm-Up</option>
+              <option value="Putting Lab (Clock/Gate/Ladder)">Putting Lab (Clock/Gate/Ladder)</option>
+              <option value="3:1 Tempo & 5s Commit Drill">3:1 Tempo & 5s Commit Drill</option>
+              <option value="Short Game & Wedge Distance Calibration">Short Game & Wedge Calibration</option>
+              <option value="Camera Swing Checkpoint Session">Camera Swing Checkpoint Session</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.74rem;color:var(--muted);">Duration (mins)</label>
+            <input type="number" id="trainDurationInput" value="45" min="5" max="300" />
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:0.74rem;color:var(--muted);">Key Focus / Takeaway Note</label>
+          <input type="text" id="trainNotesInput" placeholder="e.g. Right elbow in front of torso; hit 7i avg 151 yds" />
+        </div>
+        <button class="btn btn-green" onclick="logTrainingSession()">+ Save Training Session</button>
+      </div>
+
+      <div class="card">
+        <h3>🏋️ Saved Training Sessions (<span id="trainCountBadge">0</span>)</h3>
+        <p class="card-sub">Your logged practice sessions with dates, duration, and swing notes.</p>
+        <div class="scorecard-table-wrap" style="max-height:240px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>Date</th><th>Session</th><th>Mins</th><th>Notes</th><th>Del</th></tr></thead>
+            <tbody id="trainingHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 Completed Rounds Archive (<span id="roundCountBadge">0</span>)</h3>
+      <p class="card-sub">Every time you tap "Finish & Archive Round" on the Live Round tab, your full stats are saved here.</p>
+      <div class="scorecard-table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date</th><th>Course</th><th>Holes</th><th>Score</th><th>vs Par</th><th>FIR</th><th>GIR</th><th>Putts</th><th>3-Putts</th><th>Doubles+</th><th>Action</th></tr>
+          </thead>
+          <tbody id="roundHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 3: COURSE FINDER, GREEN GPS & MY BAG ==================== -->
+  <section id="tab-bag" class="tab-panel">
+    <div class="section-header">
+      <div>
+        <h2>Course Finder (OpenStreetMap + Saved Courses) & "My Bag"</h2>
+        <p>Auto-detect nearby courses via OpenStreetMap GPS, load saved home courses, and check live yardages to mapped greens.</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>📡 Nearby Course & Mapped Greens (OpenStreetMap)</h3>
+        <p class="card-sub">Queries free OpenStreetMap course & green polygons within 3 miles of your GPS.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn btn-blue" onclick="detectCourseOSM()">Scan Nearby Course & Greens</button>
+          <button class="btn btn-gold" onclick="measureToMappedGreen()">Yardage to Selected Green</button>
+        </div>
+        <div id="osmCourseOutput" class="alert-banner alert-blue">Tap "Scan Nearby Course & Greens" when at the golf course.</div>
+
+        <div style="margin-bottom:10px;">
+          <label style="font-size:0.75rem;color:var(--muted);">Detected / Mapped Greens</label>
+          <select id="mappedGreenSelect" onchange="measureToMappedGreen()">
+            <option value="">No mapped greens loaded yet</option>
+          </select>
+        </div>
+
+        <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:10px;">
+          <label style="font-size:0.75rem;color:var(--muted);">Saved "My Home Courses" (Offline Ready)</label>
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <select id="savedCoursesSelect"></select>
+            <button class="btn btn-green btn-sm" onclick="loadSavedCourse()">Load</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎒 My Bag: Real Carry Averages (Updated by Shot Tracker)</h3>
+        <p class="card-sub">Every shot logged with "Track My Shot" updates your true average carry here.</p>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div><select id="bagClubSelect"></select></div>
+          <div><input type="number" id="bagShotInput" placeholder="Manual yds" /></div>
+          <div><button class="btn btn-gold" style="width:100%;" onclick="logBagS
