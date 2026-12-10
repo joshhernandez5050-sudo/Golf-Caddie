@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
 <meta name="theme-color" content="#0b1610"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
-<title>Fairway Mastery Academy</title>
+<title>Fairway Mastery Academy — 55 Lessons & GPS Caddie</title>
 <style>
 :root{--bg:#0b1610;--s1:#12241a;--s2:#183023;--bd:#2a4f3b;--tx:#f1f7f3;--mt:#9eb8a8;--gd:#f5c518;--gn:#2ecc71;--rd:#ff5c5c;--bl:#4ea8de}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -53,7 +53,7 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:center}th{bac
 <header>
   <div class="brand">
     <div class="badge">⛳</div>
-    <div><strong>Fairway Mastery Academy</strong> <span class="pill">v4.2 Interactive</span><div style="font-size:.74rem;color:var(--mt)">GPS Course & Shot Tracker • Scorecard • Tempo • Lessons</div></div>
+    <div><strong>Fairway Mastery Academy</strong> <span class="pill">v4.5 • 55 Lessons</span><div style="font-size:.74rem;color:var(--mt)">GPS Course & Shot Tracker • Scorecard • Tempo • 55 Lessons</div></div>
   </div>
   <nav id="navBar">
     <button class="nav-btn active" onclick="switchTab('live',this)">🏌️ Live Round</button>
@@ -62,7 +62,7 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:center}th{bac
     <button class="nav-btn" onclick="switchTab('tempo',this)">⏱️ Tempo & 5s</button>
     <button class="nav-btn" onclick="switchTab('camera',this)">📷 Camera</button>
     <button class="nav-btn" onclick="switchTab('caddie',this)">🧭 Miss & Lie</button>
-    <button class="nav-btn" onclick="switchTab('lessons',this)">📚 Lessons</button>
+    <button class="nav-btn" onclick="switchTab('lessons',this)">📚 55 Lessons</button>
     <button class="nav-btn" onclick="switchTab('quiz',this)">🏆 Quiz</button>
   </nav>
 </header>
@@ -214,11 +214,23 @@ th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:center}th{bac
   </section>
 
   <section id="tab-lessons" class="tab">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-      <div><h2>Golf Mastery Lessons</h2><p class="sub" style="margin-bottom:0">Tap any lesson card to expand drill steps & mark mastered.</p></div>
-      <span class="pill" id="lessonProgressPill">0/8 Mastered</span>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <div><h2>55-Lesson Golf Mastery Curriculum</h2><p class="sub" style="margin-bottom:0">Tap any lesson card to open its drill & mark mastered.</p></div>
+      <span class="pill" id="lessonProgressPill">0/55 Mastered</span>
     </div>
-    <input type="text" id="lSearch" placeholder="Search lessons..." oninput="drawLessons()" style="margin-bottom:12px"/>
+    <div class="g2" style="margin-bottom:12px">
+      <input type="text" id="lSearch" placeholder="Search all 55 lessons..." oninput="drawLessons()"/>
+      <select id="lCatFilter" onchange="drawLessons()">
+        <option value="ALL">All 7 Modules (55 Lessons)</option>
+        <option value="Setup">1. Setup & Grip (1–8)</option>
+        <option value="Driver">2. Driver & Woods (9–16)</option>
+        <option value="Irons">3. Irons & Ball Striking (17–24)</option>
+        <option value="Wedges">4. Short Game & Bunkers (25–34)</option>
+        <option value="Putting">5. Putting Lab (35–42)</option>
+        <option value="Strategy">6. Course Strategy (43–50)</option>
+        <option value="Mental">7. Mental & Practice (51–55)</option>
+      </select>
+    </div>
     <div class="g2" id="lGrid"></div>
   </section>
 
@@ -280,17 +292,4 @@ function endShot(){
     if(yds>=15 && yds<=400){ bag[shotStart.idx].s.push(yds); saveBag(); drawBag(); }
     shotsLog.unshift({c:shotStart.name, y:yds, h:document.getElementById('holeNum').value});
     shotsLog = shotsLog.slice(0,10); localStorage.setItem('fma_shots', JSON.stringify(shotsLog));
-    document.getElementById('shotStatus').innerHTML = `✅ Saved <b>${shotStart.name}: ${yds} yds</b>!`;
-    shotStart = null; document.getElementById('btnStartShot').disabled = false; document.getElementById('btnEndShot').disabled = true;
-    drawShots();
-  },()=>{},{enableHighAccuracy:true});
-}
-function drawShots(){
-  document.getElementById('shotList').innerHTML = shotsLog.map(s=>`<span class="pill" style="margin-right:4px">H${s.h} ${s.c}: ${s.y}y</span>`).join('');
-}
-
-let courseName = "Custom Course", greens = [], savedCourses = JSON.parse(localStorage.getItem('fma_courses')) || [];
-async function detectCourse(){
-  if(!navigator.geolocation) return;
-  document.getElementById('courseBanner').textContent = "Scanning OpenStreetMap...";
-  navigator.geolocation.getCurrentPositi
+    document.getElementById('shotStatus').innerHTML = `✅ Saved <b>${sh
