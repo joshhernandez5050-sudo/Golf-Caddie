@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#0b1610"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>Fairway Mastery Academy — 55 Lessons & GPS Caddie</title>
+<style>
+:root{--bg:#0b1610;--s1:#12241a;--s2:#183023;--bd:#2a4f3b;--tx:#f1f7f3;--mt:#9eb8a8;--gd:#f5c518;--gn:#2ecc71;--rd:#ff5c5c;--bl:#4ea8de}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;padding-bottom:60px}
+header{background:var(--s1);border-bottom:1px solid var(--bd);padding:12px 16px;position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.badge{width:34px;height:34px;border-radius:8px;background:var(--gd);color:#0b1610;font-weight:900;display:grid;place-items:center}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav-btn{background:var(--s2);color:var(--mt);border:1px solid var(--bd);padding:7px 11px;border-radius:999px;font-size:.8rem;font-weight:700;cursor:pointer}
+.nav-btn.active{background:var(--gd);color:#0b1610;border-color:var(--gd)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:15px;margin-bottom:14px}
+.lcard{cursor:pointer;transition:border-color .15s}.lcard:hover{border-color:var(--gd)}.lcard.done{border-color:var(--gn)}
+h2{color:var(--gd);font-size:1.3rem;margin-bottom:4px}h3{font-size:1.02rem;margin-bottom:6px}
+.sub{color:var(--mt);font-size:.82rem;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.btn{background:var(--s2);color:var(--tx);border:1px solid var(--bd);padding:9px 12px;border-radius:9px;font-weight:700;font-size:.83rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.btn-gd{background:var(--gd);color:#0b1610;border-color:var(--gd)}.btn-gn{background:var(--gn);color:#06140c;border-color:var(--gn)}
+.btn-rd{background:var(--rd);color:#fff;border-color:var(--rd)}.btn-bl{background:var(--bl);color:#06131c;border-color:var(--bl)}
+.btn-sm{padding:5px 9px;font-size:.76rem}
+input,select{background:var(--s2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px;font-size:.88rem;width:100%}
+.stat{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}
+.stat .v{font-size:1.3rem;font-weight:800;color:var(--gd)}.stat .l{font-size:.72rem;color:var(--mt);text-transform:uppercase}
+.al{padding:10px 12px;border-radius:9px;margin-bottom:10px;font-size:.84rem}
+.al-w{background:rgba(245,197,24,.15);border:1px solid var(--gd);color:#ffe885}
+.al-d{background:rgba(255,92,92,.15);border:1px solid var(--rd);color:#ffb3b3}
+.al-o{background:rgba(46,204,113,.15);border:1px solid var(--gn);color:#a7f3c8}
+.al-b{background:rgba(78,168,222,.15);border:1px solid var(--bl);color:#bce3fa}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.72rem;font-weight:700;background:rgba(245,197,24,.15);color:var(--gd)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:7px 6px;border-bottom:1px solid var(--bd);text-align:center}th{background:var(--s2);color:var(--gd)}
+.dots{display:flex;justify-content:center;gap:12px;margin:14px 0}
+.dot{width:46px;height:46px;border-radius:50%;background:var(--s2);border:2px solid var(--bd);display:grid;place-items:center;font-weight:800}
+.dot.bk{background:var(--gd);color:#0b1610}.dot.ht{background:var(--gn);color:#06140c}
+.cam{position:relative;width:100%;max-width:480px;aspect-ratio:4/3;background:#050b08;border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin:10px auto}
+.cam video,.cam svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qopt{display:block;width:100%;text-align:left;margin-bottom:8px;padding:10px;background:var(--s2);border:1px solid var(--bd);border-radius:9px;color:var(--tx);cursor:pointer}
+.qopt.ok{background:rgba(46,204,113,.2);border-color:var(--gn)}.qopt.no{background:rgba(255,92,92,.2);border-color:var(--rd)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="badge">⛳</div>
+    <div><strong>Fairway Mastery Academy</strong> <span class="pill">v4.7 • 55 Video Lessons</span><div style="font-size:.74rem;color:var(--mt)">GPS Course & Shot Tracker • Scorecard • Tempo • 55 Video Lessons</div></div>
+  </div>
+  <nav id="navBar">
+    <button class="nav-btn active" onclick="switchTab('live',this)">🏌️ Live Round</button>
+    <button class="nav-btn" onclick="switchTab('history',this)">📊 History & Backup</button>
+    <button class="nav-btn" onclick="switchTab('bag',this)">📍 Course & My Bag</button>
+    <button class="nav-btn" onclick="switchTab('tempo',this)">⏱️ Tempo & 5s</button>
+    <button class="nav-btn" onclick="switchTab('camera',this)">📷 Camera</button>
+    <button class="nav-btn" onclick="switchTab('caddie',this)">🧭 Miss & Lie</button>
+    <button class="nav-btn" onclick="switchTab('lessons',this)">📚 55 Lessons</button>
+    <button class="nav-btn" onclick="switchTab('quiz',this)">🏆 Quiz</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-live" class="tab active">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px">
+      <div><h2>Live Round & Shot Tracker</h2><p class="sub" id="courseBanner">Course: Custom — Tap Find My Course (GPS)</p></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-bl" onclick="detectCourse()">📡 Find My Course</button>
+        <select id="goalSel" style="width:auto" onchange="renderRound()"><option value="100">Break 100</option><option value="90" selected>Break 90</option><option value="80">Break 80</option><option value="75">Break 75</option></select>
+        <button class="btn btn-gd" onclick="archiveRound()">Finish & Save Round</button>
+      </div>
+    </div>
+    <div id="liveAlerts"></div>
+    <div class="card" style="border-color:var(--bl)">
+      <h3>🎯 Track My Shot (Live GPS Distance)</h3>
+      <p class="sub" id="shotStatus">Stand at your ball, pick club, tap Start Shot.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="shotClubSel" style="width:auto"></select>
+        <button class="btn btn-bl" id="btnStartShot" onclick="startShot()">📍 Start Shot</button>
+        <button class="btn btn-gn" id="btnEndShot" onclick="endShot()" disabled>🏁 Mark Ball & Save</button>
+      </div>
+      <div id="shotList" style="margin-top:8px;font-size:.8rem;color:var(--mt)"></div>
+    </div>
+    <div class="g4" id="summaryBar" style="margin-bottom:14px"></div>
+    <div class="g2">
+      <div class="card">
+        <h3>Log Hole (<span id="holeTitle">Hole 1</span>)</h3>
+        <p class="sub" id="holeHint"></p>
+        <div class="g4" style="margin-bottom:10px">
+          <div><label style="font-size:.72rem;color:var(--mt)">Hole</label><select id="holeNum" onchange="loadHole()"></select></div>
+          <div><label style="font-size:.72rem;color:var(--mt)">Par</label><select id="holePar" onchange="updateHint()"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></div>
+          <div><label style="font-size:.72rem;color:var(--mt)">Score</label><input type="number" id="holeScore" value="4" min="1" max="15"/></div>
+          <div><label style="font-size:.72rem;color:var(--mt)">Putts</label><input type="number" id="holePutts" value="2" min="0" max="8"/></div>
+        </div>
+        <div class="g3" style="margin-bottom:10px;font-size:.84rem">
+          <label><input type="checkbox" id="holeFir" style="width:auto"/> Fairway</label>
+          <label><input type="checkbox" id="holeGir" style="width:auto"/> Green (GIR)</label>
+          <label><input type="checkbox" id="holeShort" style="width:auto"/> Missed Short</label>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="btn btn-gn" onclick="saveHole()">Save Hole →</button>
+          <button class="btn" onclick="heroCount++;saveR();renderRound()">🦸 Hero Shot (<span id="heroTxt">0/1</span>)</button>
+          <button class="btn" onclick="saveCourse()">💾 Save Course</button>
+        </div>
+      </div>
+      <div class="card"><h3>🩺 Post-Round Diagnostics</h3><div id="diagOut"></div></div>
+    </div>
+    <div class="card"><h3>18-Hole Scorecard</h3><div class="tbl"><table><thead><tr><th>Hole</th><th>Par</th><th>Score</th><th>+/-</th><th>Putts</th><th>FIR</th><th>GIR</th><th>Short</th><th>Edit</th></tr></thead><tbody id="scBody"></tbody></table></div></div>
+  </section>
+
+  <section id="tab-history" class="tab">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:12px">
+      <div><h2>Past Rounds & Practice Log</h2><p class="sub">Saved permanently on your device + JSON export/import.</p></div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-gd" onclick="exportData()">⬇ Export Backup</button>
+        <label class="btn" style="cursor:pointer">⬆ Import <input type="file" accept=".json" style="display:none" onchange="importData(event)"/></label>
+      </div>
+    </div>
+    <div class="g4" id="careerBar" style="margin-bottom:14px"></div>
+    <div class="g2">
+      <div class="card">
+        <h3>Log Practice Session</h3>
+        <select id="trType" style="margin-bottom:8px"><option>50-Ball Range Routine</option><option>20-Min Pre-Round Warmup</option><option>Putting Lab (Clock/Gate/Ladder)</option><option>3:1 Tempo & 5s Commit Drill</option><option>Wedge Distance Calibration</option></select>
+        <input type="number" id="trMins" value="30" placeholder="Minutes" style="margin-bottom:8px"/>
+        <input type="text" id="trNote" placeholder="Key swing note..." style="margin-bottom:8px"/>
+        <button class="btn btn-gn" onclick="addTrain()">+ Save Practice</button>
+      </div>
+      <div class="card"><h3>Training History</h3><div class="tbl"><table><thead><tr><th>Date</th><th>Session</th><th>Mins</th><th>Note</th></tr></thead><tbody id="trBody"></tbody></table></div></div>
+    </div>
+    <div class="card"><h3>Archived Rounds</h3><div class="tbl"><table><thead><tr><th>Date</th><th>Course</th><th>Holes</th><th>Score</th><th>FIR</th><th>GIR</th><th>Putts</th><th>Del</th></tr></thead><tbody id="rhBody"></tbody></table></div></div>
+  </section>
+
+  <section id="tab-bag" class="tab">
+    <h2>Course Finder & My Bag Real Carry</h2>
+    <div class="g2">
+      <div class="card">
+        <h3>📡 Nearby Course & Mapped Greens</h3>
+        <button class="btn btn-bl" onclick="detectCourse()" style="margin-bottom:8px">Scan Course & Greens (GPS)</button>
+        <div id="osmOut" class="al al-b">Tap Scan when at the golf course.</div>
+        <select id="greenSel" onchange="distToGreen()" style="margin-bottom:10px"><option value="">No mapped greens yet</option></select>
+        <div style="display:flex;gap:6px"><select id="savedCourseSel"></select><button class="btn btn-gn btn-sm" onclick="loadSavedCourse()">Load Saved</button></div>
+      </div>
+      <div class="card">
+        <h3>🎒 My Bag (Real Avg Carry)</h3>
+        <div style="display:flex;gap:6px;margin-bottom:8px">
+          <select id="bagClubSel"></select><input type="number" id="bagYds" placeholder="Yds"/><button class="btn btn-gd" onclick="addBagYds()">+</button>
+        </div>
+        <div class="tbl"><table><thead><tr><th>Club</th><th>Tee</th><th>Avg</th><th>Shots</th><th>Clear</th></tr></thead><tbody id="bagBody"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-tempo" class="tab">
+    <h2>Audio Tempo Metronome & 5-Second Commit Rule</h2>
+    <div class="g2">
+      <div class="card">
+        <h3>🎵 3:1 Full Swing / 2:1 Putting Loop</h3>
+        <div class="g2" style="margin-bottom:10px">
+          <select id="ratioSel" onchange="drawDots()"><option value="3:1">3:1 Full Swing</option><option value="2:1">2:1 Putting</option></select>
+          <select id="bpmSel"><option value="72">72 BPM Smooth</option><option value="84" selected>84 BPM Tour</option><option value="96">96 BPM Crisp</option></select>
+        </div>
+        <div class="dots" id="dotsBox"></div>
+        <p id="cueTxt" style="text-align:center;color:var(--gd);font-weight:700;margin-bottom:10px">Ready</p>
+        <button class="btn btn-gn" id="metroBtn" onclick="toggleMetro()" style="width:100%">▶ Start Tempo</button>
+      </div>
+      <div class="card">
+        <h3>⚡ 5-Second Commit Rule Timer</h3>
+        <div style="background:var(--s2);padding:14px;border-radius:10px;text-align:center;margin-bottom:10px">
+          <div id="timerDisp" style="font-size:2.4rem;font-weight:900;color:var(--gd)">5.0s</div>
+          <div id="timerSub" style="font-size:.82rem;color:var(--mt)">Pull trigger before buzzer</div>
+        </div>
+        <div style="display:flex;gap:6px;justify-content:center">
+          <button class="btn btn-gd" onclick="startTimer(5)">5s Commit</button>
+          <button class="btn" onclick="startTimer(20)">20s Routine</button>
+          <button class="btn btn-rd" onclick="clearInterval(tInt)">Stop</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-camera" class="tab">
+    <h2>Swing & Setup Camera Overlay</h2>
+    <div class="card" style="text-align:center">
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px">
+        <select id="camMode" style="width:auto" onchange="drawCam()"><option value="face">Face-On: Head Box & Spine Tilt</option><option value="dtl">Down-the-Line: Elbow Slot</option><option value="putt">Putting: Eye Line</option></select>
+        <button class="btn btn-gd" onclick="openCam()">Enable Camera</button>
+        <button class="btn" onclick="stopCam()">Stop</button>
+      </div>
+      <div class="cam"><video id="vid" autoplay playsinline muted></video><svg id="camSvg" viewBox="0 0 400 300"></svg></div>
+      <p id="camTip" style="color:var(--gd);font-size:.86rem"></p>
+    </div>
+  </section>
+
+  <section id="tab-caddie" class="tab">
+    <h2>Instant Miss & Lie Troubleshooter</h2>
+    <div class="g2">
+      <div class="card">
+        <h3>Swing Miss Fixer</h3>
+        <select id="missSel" onchange="showMiss()" style="margin-bottom:10px"><option value="slice">Slice (Curves right)</option><option value="hook">Hook (Curves left)</option><option value="fat">Fat (Hits turf first)</option><option value="thin">Thin / Topped</option><option value="shank">Shank (Hosel)</option><option value="dist">Loss of Driver Distance</option></select>
+        <div id="missOut"></div>
+      </div>
+      <div class="card">
+        <h3>Difficult Lie Caddie</h3>
+        <select id="lieSel" onchange="showLie()" style="margin-bottom:10px"><option value="fluffy">Fluffy Rough</option><option value="buried">Buried / Fried Egg Bunker</option><option value="up">Uphill Lie</option><option value="down">Downhill Lie</option></select>
+        <div id="lieOut"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-lessons" class="tab">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+      <div><h2>55-Lesson Golf Mastery Curriculum</h2><p class="sub" style="margin-bottom:0">Tap any card for its drill & Watch Video demo.</p></div>
+      <span class="pill" id="lessonProgressPill">0/55 Mastered</span>
+    </div>
+    <div class="g2" style="margin-bottom:12px">
+      <input type="text" id="lSearch" placeholder="Search all 55 lessons..." oninput="drawLessons()"/>
+      <select id="lCatFilter" onchange="drawLessons()">
+        <option value="ALL">All 7 Modules (55 Lessons)</option>
+        <option value="Setup">1. Setup & Grip (1–8)</option>
+        <option value="Driver">2. Driver & Woods (9–16)</option>
+        <option value="Irons">3. Irons & Ball Striking (17–24)</option>
+        <option value="Wedges">4. Short Game & Bunkers (25–34)</option>
+        <option value="Putting">5. Putting Lab (35–42)</option>
+        <option value="Strategy">6. Course Strategy (43–50)</option>
+        <option value="Mental">7. Mental & Practice (51–55)</option>
+      </select>
+    </div>
+    <div class="g2" id="lGrid"></div>
+  </section>
+
+  <section id="tab-quiz" class="tab">
+    <h2>Golf IQ Quiz</h2>
+    <div class="card" id="qBox"></div>
+  </section>
+</main>
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function calcYards(lat1, lon1, lat2, lon2) {
+  const R = 6371000, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+  return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)) * 1.09361);
+}
+
+let bag = JSON.parse(localStorage.getItem('fma_bag')) || [
+  {n:"Driver",t:'1.5"',s:[230]},{n:"3-Wood",t:'0.75"',s:[205]},{n:"4-Hybrid",t:'0.5"',s:[190]},
+  {n:"5-Iron",t:'0.25"',s:[174]},{n:"6-Iron",t:'0.25"',s:[162]},{n:"7-Iron",t:'0"',s:[150]},
+  {n:"8-Iron",t:'0"',s:[138]},{n:"9-Iron",t:'0"',s:[125]},{n:"PW",t:'0"',s:[112]},
+  {n:"GW (50°)",t:'0"',s:[95]},{n:"SW (55°)",t:'0"',s:[78]},{n:"LW (60°)",t:'0"',s:[60]}
+];
+const avg = c => c.s.length ? Math.round(c.s.reduce((a,b)=>a+b,0)/c.s.length) : 0;
+function saveBag(){ localStorage.setItem('fma_bag', JSON.stringify(bag)); }
+function drawBag(){
+  const opts = bag.map((c,i)=>`<option value="${i}">${c.n} (${avg(c)}y)</option>`).join('');
+  document.getElementById('bagClubSel').innerHTML = opts;
+  document.getElementById('shotClubSel').innerHTML = opts;
+  document.getElementById('bagBody').innerHTML = bag.map((c,i)=>`<tr><td><b>${c.n}</b></td><td>${c.t}</td><td style="color:var(--gn)"><b>${avg(c)}y</b></td><td>${c.s.length}</td><td><button class="btn btn-sm" onclick="bag[${i}].s=[];saveBag();drawBag()">✕</button></td></tr>`).join('');
+}
+function addBagYds(){
+  const i = +document.getElementById('bagClubSel').value, y = +document.getElementById('bagYds').value;
+  if(y>10 && y<400){ bag[i].s.push(y); document.getElementById('bagYds').value=''; saveBag(); drawBag(); }
+}
+
+let shotStart = null, shotsLog = JSON.parse(localStorage.getItem('fma_shots')) || [];
+function startShot(){
+  if(!navigator.geolocation) return;
+  document.getElementById('shotStatus').textContent = "Locking GPS...";
+  navigator.geolocation.getCurrentPosition(p=>{
+    const idx = +document.getElementById('shotClubSel').value;
+    shotStart = {lat:p.coords.latitude, lon:p.coords.longitude, idx, name:bag[idx].n};
+    document.getElementById('btnStartShot').disabled = true;
+    document.getElementById('btnEndShot').disabled = false;
+    document.getElementById('shotStatus').innerHTML = `🟢 Tracking <b>${shotStart.name}</b>. Walk to ball & tap Mark Ball.`;
+  },()=>document.getElementById('shotStatus').textContent="GPS denied—enable location.",{enableHighAccuracy:true});
+}
+function endShot(){
+  if(!shotStart) return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    const yds = calcYards(shotStart.lat, shotStart.lon, p.coords.latitude, p.coords.longitude);
+    if(yds>=15 && yds<=400){ bag[shotStart.idx].s.push(yds); saveBag(); drawBag(); }
+    shotsLog.unshift({c:shotStart.name, y:yds, h:document.getElementById('holeNum').value});
+    shotsLog = shotsLog.slice(0,10); localStorage.setItem('fma_shots', JSON.stringify(shotsLog));
+    document.getElementById('shotStatus').innerHTML = `✅ Saved <b>${shotStart.name}: ${yds} yds</b>!`;
+    shotStart = null; document.getElementById('btnStartShot').disabled = false; document.getElementById('btnEndShot').disabled = true;
+    drawShots();
+  },()=>{},{enableHighAccuracy:true});
+}
+function drawShots(){
+  document.getElementById('shotList').innerHTML = shotsLog.map(s=>`<span class="pill" style="margin-right:4px">H${s.h} ${s.c}: ${s.y}y</span>`).join('');
+}
+
+let courseName = "Custom Course", greens = [], savedCourses = JSON.parse(localStorage.getItem('fma_courses')) || [];
+async function detectCourse(){
+  if(!navigator.geolocation) return;
+  document.getElementById('courseBanner').textContent = "Scanning OpenStreetMap...";
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const {latitude:lat, longitude:lon} = p.coords;
+    const q = `[out:json][timeout:15];(way["leisure"="golf_course"](around:4500,${lat},${lon});way["golf"="green"](around:2500,${lat},${lon}););out center tags;`;
+    try{
+      const r = await fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)});
+      const d = await r.json();
+      const cs = d.elements.filter(e=>e.tags?.leisure==="golf_course");
+      const gs = d.elements.filter(e=>e.tags?.golf==="green");
+      courseName = cs[0]?.tags?.name || `Course (${lat.toFixed(2)}, ${lon.toFixed(2)})`;
+      document.getElementById('courseBanner').innerHTML = `⛳ Playing: <b>${courseName}</b>`;
+      document.getElementById('osmOut').innerHTML = `✅ Found <b>${courseName}</b> (${gs.length} mapped greens).`;
+      greens = gs.map((g,i)=>({l:g.tags.ref?`Hole ${g.tags.ref} Green`:`Green #${i+1}`,lat:g.center.lat,lon:g.center.lon}));
+      document.getElementById('greenSel').innerHTML = greens.length ? greens.map((g,i)=>`<option value="${i}">${g.l}</option>`).join('') : '<option value="">No mapped greens</option>';
+      if(greens.length) distToGreen();
+    }catch(e){ document.getElementById('osmOut').textContent = "Offline—use Saved Courses."; }
+  },()=>document.getElementById('courseBanner').textContent="Location denied.",{enableHighAccuracy:true});
+}
+function distToGreen(){
+  const i = document.getElementById('greenSel').value;
+  if(i==="" || !greens[i]) return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    const y = calcYards(p.coords.latitude, p.coords.longitude, greens[i].lat, greens[i].lon);
+    document.getElementById('osmOut').innerHTML = `📏 To <b>${greens[i].l}</b>: <b style="color:var(--gd);font-size:1.1rem">${y} yds</b>`;
+  });
+}
+function saveCourse(){
+  const n = prompt("Course Name:", courseName); if(!n) return;
+  courseName = n; savedCourses = savedCourses.filter(c=>c.n!==n);
+  savedCourses.push({n, p:holes.map(h=>h.par)});
+  localStorage.setItem('fma_courses', JSON.stringify(savedCourses)); drawCourses();
+}
+function drawCourses(){
+  document.getElementById('savedCourseSel').innerHTML = savedCourses.length ? savedCourses.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('') : '<option value="">No saved courses</option>';
+}
+function loadSavedCourse(){
+  const c = savedCourses[document.getElementById('savedCourseSel').value]; if(!c) return;
+  courseName = c.n; holes.forEach((h,i)=>h.par=c.p[i]||4); saveR(); loadHole(); renderRound();
+}
+
+let holes = JSON.parse(localStorage.getItem('fma_holes')) || Array.from({length:18},(_,i)=>({h:i+1,par:[4,4,3,5,4,4,3,4,5,4,3,4,5,4,4,3,4,5][i],sc:null,pt:2,fir:false,gir:false,sh:false}));
+let heroCount = +(localStorage.getItem('fma_hero')||0);
+function saveR(){ localStorage.setItem('fma_holes', JSON.stringify(holes)); localStorage.setItem('fma_hero', heroCount); }
+function fillHoleSel(){
+  document.getElementById('holeNum').innerHTML = holes.map(x=>`<option value="${x.h}">Hole ${x.h} ${x.sc?'✓('+x.sc+')':''}</option>`).join('');
+}
+function loadHole(){
+  const x = holes[+document.getElementById('holeNum').value - 1];
+  document.getElementById('holeTitle').textContent = `Hole ${x.h}`;
+  document.getElementById('holePar').value = x.par;
+  document.getElementById('holeScore').value = x.sc || x.par;
+  document.getElementById('holePutts').value = x.pt;
+  document.getElementById('holeFir').checked = x.fir;
+  document.getElementById('holeGir').checked = x.gir;
+  document.getElementById('holeShort').checked = x.sh;
+  updateHint();
+}
+function updateHint(){
+  const h = +document.getElementById('holeNum').value, p = +document.getElementById('holePar').value;
+  document.getElementById('holeHint').textContent = h<=3 ? "🚦 Holes 1-3: Aim dead center of every green." : p===3 ? "🎯 Par 3: Never miss on the short side." : p===5 ? "🛣️ Par 5: Lay up to your favorite wedge distance." : "⛳ Par 4: Aim middle of fairway; punch out if in trouble.";
+}
+function saveHole(){
+  const n = +document.getElementById('holeNum').value, x = holes[n-1];
+  x.par = +document.getElementById('holePar').value; x.sc = +document.getElementById('holeScore').value;
+  x.pt = +document.getElementById('holePutts').value; x.fir = document.getElementById('holeFir').checked;
+  x.gir = document.getElementById('holeGir').checked; x.sh = document.getElementById('holeShort').checked;
+  saveR(); fillHoleSel(); if(n<18){ document.getElementById('holeNum').value = n+1; loadHole(); } renderRound();
+}
+function renderRound(){
+  const g = +document.getElementById('goalSel').value - 1;
+  const pl = holes.filter(x=>x.sc!==null);
+  const st = pl.reduce((a,b)=>a+b.sc,0), df = st - pl.reduce((a,b)=>a+b.par,0);
+  const pace = pl.length ? Math.round((st/pl.length)*18) : '--';
+  const pt = pl.reduce((a,b)=>a+b.pt,0), p3 = pl.filter(x=>x.pt>=3).length;
+  const fir = pl.filter(x=>x.fir).length, gir = pl.filter(x=>x.gir).length;
+  document.getElementById('heroTxt').textContent = `${heroCount}/1`;
+  document.getElementById('liveAlerts').innerHTML = (pl.length>=9&&pl.length<=14 ? `<div class="al al-w">💧 Back-9 Hydration Check: Drink water & eat a snack to prevent fatigue.</div>`:'') + (heroCount>1 ? `<div class="al al-d">🚨 Max 1 hero shot per round exceeded!</div>`:'');
+  document.getElementById('summaryBar').innerHTML = `
+    <div class="stat"><div class="v">${pl.length}/18</div><div class="l">Holes</div></div>
+    <div class="stat"><div class="v">${st} (${df>=0?'+'+df:df})</div><div class="l">Score</div></div>
+    <div class="stat"><div class="v" style="color:${pace<=g?'var(--gn)':'var(--gd)'}">${pace}</div><div class="l">18H Pace</div></div>
+    <div class="stat"><div class="v">${fir}/${gir}</div><div class="l">FIR / GIR</div></div>
+    <div class="stat"><div class="v">${pt} (${p3} 3P)</div><div class="l">Putts</div></div>`;
+  document.getElementById('diagOut').innerHTML = !pl.length ? '<p class="sub">Log holes to see live stroke-loss fixes.</p>' :
+    (p3>=2?'<div class="al al-w">Putting Leak: Run the Ladder Drill + 17-Inch Past Rule.</div>':'') +
+    (pl.filter(x=>x.sh).length>=2?'<div class="al al-w">54% Short Trap: Take 1 extra club based on My Bag averages.</div>':'') +
+    '<div class="al al-o">Commit to your 5-second trigger before swinging.</div>';
+  document.getElementById('scBody').innerHTML = holes.map(x=>`<tr><td><b>${x.h}</b></td><td>${x.par}</td><td><b>${x.sc??'-'}</b></td><td>${x.sc!==null?(x.sc-x.par>=0?'+'+(x.sc-x.par):x.sc-x.par):'-'}</td><td>${x.sc!==null?x.pt:'-'}</td><td>${x.sc!==null?(x.fir?'✅':'—'):'-'}</td><td>${x.sc!==null?(x.gir?'✅':'—'):'-'}</td><td>${x.sc!==null?(x.sh?'⚠️':'—'):'-'}</td><td><button class="btn btn-sm" onclick="document.getElementById('holeNum').value=${x.h};loadHole()">Edit</button></td></tr>`).join('');
+}
+
+let pastRounds = JSON.parse(localStorage.getItem('fma_past')) || [], trainLog = JSON.parse(localStorage.getItem('fma_train')) || [];
+function archiveRound(){
+  const pl = holes.filter(x=>x.sc!==null);
+  if(pl.length){
+    pastRounds.unshift({id:Date.now(),d:new Date().toLocaleDateString(),c:courseName,h:pl.length,s:pl.reduce((a,b)=>a+b.sc,0),fir:pl.filter(x=>x.fir).length,gir:pl.filter(x=>x.gir).length,pt:pl.reduce((a,b)=>a+b.pt,0)});
+    localStorage.setItem('fma_past', JSON.stringify(pastRounds));
+  }
+  holes.forEach(x=>{x.sc=null;x.fir=false;x.gir=false;x.sh=false;}); heroCount=0; saveR(); fillHoleSel(); loadHole(); renderRound(); drawHist();
+}
+function addTrain(){
+  trainLog.unshift({d:new Date().toLocaleDateString(),t:document.getElementById('trType').value,m:+document.getElementById('trMins').value||30,n:document.getElementById('trNote').value||'Completed'});
+  localStorage.setItem('fma_train', JSON.stringify(trainLog)); document.getElementById('trNote').value=''; drawHist();
+}
+function drawHist(){
+  const f18 = pastRounds.filter(r=>r.h===18);
+  document.getElementById('careerBar').innerHTML = `
+    <div class="stat"><div class="v">${pastRounds.length}</div><div class="l">Rounds</div></div>
+    <div class="stat"><div class="v">${f18.length?(f18.reduce((a,b)=>a+b.s,0)/f18.length).toFixed(1):'--'}</div><div class="l">18H Avg</div></div>
+    <div class="stat"><div class="v">${f18.length?Math.min(...f18.map(r=>r.s)):'--'}</div><div class="l">Best</div></div>
+    <div class="stat"><div class="v">${trainLog.length}</div><div class="l">Practices</div></div>`;
+  document.getElementById('rhBody').innerHTML = pastRounds.map((r,i)=>`<tr><td>${r.d}</td><td>${r.c}</td><td>${r.h}</td><td><b>${r.s}</b></td><td>${r.fir}</td><td>${r.gir}</td><td>${r.pt}</td><td><button class="btn btn-sm btn-rd" onclick="pastRounds.splice(${i},1);localStorage.setItem('fma_past',JSON.stringify(pastRounds));drawHist()">✕</button></td></tr>`).join('') || '<tr><td colspan="8">No archived rounds yet</td></tr>';
+  document.getElementById('trBody').innerHTML = trainLog.map(t=>`<tr><td>${t.d}</td><td>${t.t}</td><td>${t.m}m</td><td>${t.n}</td></tr>`).join('') || '<tr><td colspan="4">No sessions logged</td></tr>';
+}
+function exportData(){
+  const b = new Blob([JSON.stringify({pastRounds,trainLog,bag,savedCourses})],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'golf-backup.json'; a.click();
+}
+function importData(e){
+  const r = new FileReader();
+  r.onload = ev => { const d = JSON.parse(ev.target.result); if(d.pastRounds) pastRounds=d.pastRounds; if(d.trainLog) trainLog=d.trainLog; if(d.bag) bag=d.bag; saveBag(); localStorage.setItem('fma_past',JSON.stringify(pastRounds)); localStorage.setItem('fma_train',JSON.stringify(trainLog)); drawBag(); drawHist(); alert('Restored!'); };
+  r.readAsText(e.target.files[0]);
+}
+
+let actx=null, mInt=null, bIdx=0, tInt=null;
+function beep(f){
+  if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)();
+  const o=actx.createOscillator(), g=actx.createGain(); o.frequency.value=f;
+  g.gain.setValueAtTime(0.25,actx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,actx.currentTime+0.09);
+  o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.09);
+}
+function drawDots(){
+  const L = document.getElementById('ratioSel').value==='3:1'?['1','2','3','HIT']:['1','2','HIT'];
+  document.getElementById('dotsBox').innerHTML = L.map((x,i)=>`<div class="dot" id="d${i}">${x}</div>`).join('');
+}
+function toggleMetro(){
+  const btn = document.getElementById('metroBtn');
+  if(mInt){ clearInterval(mInt); mInt=null; btn.textContent='▶ Start Tempo'; return; }
+  const tot = document.getElementById('ratioSel').value==='3:1'?4:3, bpm = +document.getElementById('bpmSel').value;
+  bIdx=0; btn.textContent='⏹ Stop';
+  const step=()=>{ document.querySelectorAll('.dot').forEach(d=>d.className='dot'); const imp=bIdx===tot-1; document.getElementById('d'+bIdx).classList.add(imp?'ht':'bk'); beep(imp?880:440); document.getElementById('cueTxt').textContent=imp?'💥 IMPACT!':`Backswing ${bIdx+1}`; bIdx=(bIdx+1)%tot; };
+  step(); mInt=setInterval(step, Math.round(60000/bpm));
+}
+function startTimer(s){
+  clearInterval(tInt); let r=s; beep(520);
+  tInt=setInterval(()=>{ r-=0.1; if(r<=0){clearInterval(tInt);document.getElementById('timerDisp').textContent='0.0s';document.getElementById('timerSub').textContent='⏰ STEP AWAY & RESET!';beep(260);}else document.getElementById('timerDisp').textContent=r.toFixed(1)+'s'; },100);
+}
+
+let stream=null;
+async function openCam(){ try{ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}); document.getElementById('vid').srcObject=stream; }catch(e){ document.getElementById('camTip').textContent='Camera blocked—overlay guides active.'; } }
+function stopCam(){ if(stream){ stream.getTracks().forEach(t=>t.stop()); stream=null; } }
+function drawCam(){
+  const m=document.getElementById('camMode').value, svg=document.getElementById('camSvg'), tip=document.getElementById('camTip');
+  if(m==='face'){ svg.innerHTML='<circle cx="200" cy="75" r="24" fill="none" stroke="#f5c518" stroke-width="3"/><line x1="208" y1="98" x2="192" y2="215" stroke="#2ecc71" stroke-width="3"/>'; tip.textContent='Keep head inside gold circle; tilt spine away for driver.'; }
+  else if(m==='dtl'){ svg.innerHTML='<line x1="115" y1="255" x2="295" y2="95" stroke="#2ecc71" stroke-width="3"/>'; tip.textContent='Keep right elbow in front of torso on downswing.'; }
+  else{ svg.innerHTML='<line x1="200" y1="20" x2="200" y2="280" stroke="#f5c518" stroke-width="2"/><line x1="110" y1="185" x2="290" y2="185" stroke="#2ecc71" stroke-width="3"/>'; tip.textContent='Eyes directly over ball; square putter face.'; }
+}
+
+function showMiss(){
+  const f={slice:['Clubface open; shoulder spins out.','Close stance 5-10°, keep right elbow in front of torso.'],hook:['Grip too strong or closed face.','Neutralize grip (2 knuckles), rotate chest through finish.'],fat:['Weight stuck on back foot.','Shift pressure into lead foot to start downswing.'],thin:['Death grip or scooping.','Soften grip to 4/10 and keep head still.'],shank:['Weight on toes / too close.','Two-ball drill: address inner ball, miss outer ball.'],dist:['Hitting down on driver (-3° AoA).','Tee 1.5" high off lead heel and hit UP (+3° AoA).']}[document.getElementById('missSel').value];
+  document.getElementById('missOut').innerHTML=`<div class="al al-d"><b>WHY:</b> ${f[0]}</div><div class="al al-o"><b>FIX:</b> ${f[1]}</div>`;
+}
+function showLie(){
+  const l={fluffy:'Club down 1 loft; shallow sweep for hot flyer.',buried:'Ball back, steep chop down with no follow-through.',up:'Take 1 EXTRA club; ball flies higher and shorter.',down:'Take HIGHER loft; ball launches lower and rolls.'}[document.getElementById('lieSel').value];
+  document.getElementById('lieOut').innerHTML=`<div class="al al-w">${l}</div>`;
+}
+
+const RAW_LESSONS=[
+  ["Setup","1. Neutral 2-Knuckle Grip","Hold club in fingers, not palm; both Vs point to trail shoulder.","Check grip in a mirror before hitting 10 half-wedge shots."],
+  ["Setup","2. Fade vs. Draw Grip Tweaks","Weak grip (1 knuckle) promotes fade; strong grip (3 knuckles) promotes draw.","Hit 5 intentional fades and 5 draws on the range using only grip adjustments."],
+  ["Setup","3. Grip Pressure 4/10 Rule","Tension locks wrists; hold club at 4/10 pressure like a tube of toothpaste.","Waggle the clubhead gently before takeaway to verify soft forearms."],
+  ["Setup","4. Athletic Posture & Hip Hinge","Hinge from hip sockets with slight knee flex; arms hang straight down.","Drop trail hand off club at address—it should hang right back onto the grip."],
+  ["Setup","5. Ball Position Ladder","Driver off lead heel; woods 2 in. inside; mid-irons center; wedges slightly back.","Lay two alignment sticks in a T-shape on the range to verify ball position."],
+  ["Setup","6. Stance Width by Club","Shoulder-width for 7-iron; wider than shoulders for driver; narrow for chips.","Hit 10 wedges with feet 6 inches apart to feel centered pivot."],
+  ["Setup","7. Parallel Railroad Alignment","Feet, hips, and shoulders aim parallel left of target line (for righties).","Place an alignment rod along toe line and verify it points parallel to target."],
+  ["Setup","8. Driver Spine Tilt Away","Tilt upper spine 5–8° away from target at setup to launch driver upward.","Slide trail hand down outside of trail thigh until fingertips touch knee."],
+  ["Driver","9. 1.5-Inch Driver Tee Height","Tee ball so half the equator sits above the driver crown at address.","Mark your tees at 1.5 in. with a Sharpie so height is identical every hole."],
+  ["Driver","10. Positive +3° Attack Angle","Sweep driver on the upswing by keeping head behind the ball through impact.","Place an empty sleeve 10 inches in front of tee—miss it on the upswing."],
+  ["Driver","11. Wide One-Piece Takeaway","Turn chest, arms, and club together for the first 3 feet without wrist roll.","Push a headcover straight back 18 inches behind the ball during takeaway."],
+  ["Driver","12. Full Shoulder Turn (90°)","Turn lead shoulder under chin with back facing target at top of backswing.","Pause 1 second at top of backswing for 10 slow-motion driver swings."],
+  ["Driver","13. Shallowing Into the Slot","Start downswing with lower body while trail elbow drops in front of hip.","Pump club halfway down twice before swinging through on ball #3."],
+  ["Driver","14. Fairway Finder Stinger","Tee ball slightly lower, grip down 1 inch, and make a smooth 80% swing.","Practice 10 fairway-finder drives aiming at a 30-yard wide range corridor."],
+  ["Driver","15. 3-Wood Off the Deck","Sweep turf without digging; play ball 2 inches inside lead heel.","Hit 5 shots off tight fairway lies focusing on brushing the grass forward."],
+  ["Driver","16. Hybrid Rescue Confidence","Swing hybrids like an iron with a slight descending blow; choke down 0.5 in.","Practice hitting 4-hybrid out of light rough onto a target green."],
+  ["Irons","17. Ball-First Divot After Ball","Low point of iron swing occurs 2–4 inches ahead of the golf ball.","Draw a chalk line on range turf; place ball on line and take divots after it."],
+  ["Irons","18. Forward Shaft Lean at Impact","Hands lead the clubhead at impact, delofting the iron for crisp compression.","Hit punch 7-irons finishing with hands ahead and low follow-through."],
+  ["Irons","19. Trail Elbow Connected","Keep right elbow in front of torso through impact to prevent chicken-wing.","Tuck a towel under both armpits and hit 15 half-swing 8-irons."],
+  ["Irons","20. Pressure Shift to Lead Foot","70% of pressure shifts onto lead heel by impact to prevent fat/thin hits.","Step-through drill: step trail foot forward toward target after impact."],
+  ["Irons","21. Quiet Head & Eye Focus","Keep head level and eyes locked on back of ball until club passes impact.","Focus on a single dimple on the back-inside quadrant of the ball."],
+  ["Irons","22. Balanced 3-Second Finish","Hold full finish with belt buckle facing target and 90% weight on lead foot.","Hold every iron finish for 3 full seconds until the ball lands."],
+  ["Irons","23. Know Your Carry vs. Total","Club selection must be based on carry yardage over bunkers, not rollout.","Log 5 clean shots per iron in My Bag to lock in true carry averages."],
+  ["Irons","24. Knockdown Wind Shot","Take 1–2 extra clubs, ball back 1 inch, grip down, and swing at 75% tempo.","Hit 7-irons under an imaginary tree branch 20 yards ahead."],
+  ["Wedges","25. Jack Nicklaus Chipping Rule","Use 8-iron, 9-iron, or PW around greens whenever no hazard blocks the roll.","Chip 10 balls with a 9-iron vs. 10 with a 60° wedge and compare dispersion."],
+  ["Wedges","26. Pick Exact Landing Spot","Never look at the hole while chipping; focus 100% on a 2-foot landing spot.","Lay a golf towel on the green and land 8 out of 10 chips on it."],
+  ["Wedges","27. Chipping Setup: Weight Left","65% weight on lead foot, narrow stance, shaft leaning slightly forward.","Keep weight fixed on lead foot throughout backswing and follow-through."],
+  ["Wedges","28. Clock-System Wedge Distances","Calibrate 9:00 and 10:30 arm swings for PW, GW, SW, and LW.","Record exact carry yardages for 9:00 and 10:30 swings on a note card."],
+  ["Wedges","29. High Soft Pitch Technique","Open stance and clubface slightly, use bounce, and rotate chest through.","Hit 10 pitches over a headcover placed 5 yards in front of you."],
+  ["Wedges","30. Standard Greenside Bunker","Open face first, grip second, dig feet in, and splash sand 2 inches behind ball.","Draw a line 2 inches behind ball in sand and erase the line with your swing."],
+  ["Wedges","31. Buried Fried-Egg Bunker","Square or slightly close clubface, steep chop down, and leave club in sand.","Practice 5 plugged lies focusing on hard downward thump into the sand."],
+  ["Wedges","32. Fluffy Rough Flyer Control","Ball sits up; take 1 less club and sweep cleanly without steep chop.","Hit 5 shots from thick grass expecting extra rollout upon landing."],
+  ["Wedges","33. Uphill & Downhill Lie Rules","Match shoulders to slope; club up on uphill lies, club down on downhill lies.","Practice hitting off sloped practice mounds to feel balance adjustments."],
+  ["Wedges","34. Low Punch-Out Under Trees","Ball back, hands forward, 9-iron/7-iron half swing to get back in play.","Hit 10 low runners keeping trajectory below waist height."],
+  ["Putting","35. Eyes Over Ball Setup","Position eyes directly over or 1 inch inside target line at address.","Drop a ball from the bridge of your nose—it should land on your golf ball."],
+  ["Putting","36. Shoulder-Rocking Pendulum","Eliminate wrist flip; rock shoulders like a pendulum on a smooth 2:1 tempo.","Hold putter with thumbs down front of grip and make 20 wrist-free strokes."],
+  ["Putting","37. 3/10 Soft Putting Grip","Light grip pressure improves distance feel and prevents pulling short putts.","Putt 10 six-footers gripping as lightly as possible without twisting."],
+  ["Putting","38. The 17-Inch Past Rule","Never leave birdie putts short; ideal miss finishes 17 inches past the cup.","Place a club 17 inches behind the hole—stop every lag putt between cup and shaft."],
+  ["Putting","39. 3-Foot Circle Confidence","Make 20 straight 3-footers before every round to build automatic trust.","Place 4 balls around hole at 3 feet and make all 4 before moving to 5 feet."],
+  ["Putting","40. Gate Drill for Center Strike","Place two tees just wider than putter head to train pure sweet-spot contact.","Hit 15 putts through the tee gate without clipping either tee."],
+  ["Putting","41. Ladder Drill for Lag Speed","Putt to 10ft, 20ft, 30ft, and 40ft stations to eliminate 3-putts.","Complete the 4-station ladder without leaving any putt more than 3ft away."],
+  ["Putting","42. Read Break From Low Side","Walk to the low side of the putt to see true slope and grain direction.","Pick an apex spot along the high side and roll the ball over that exact point."],
+  ["Strategy","43. Beat the 54% Short Trap","54% of amateur approaches miss short; club up to the back-of-green number.","Use your real My Bag averages instead of your best-ever strike."],
+  ["Strategy","44. Scottie Scheffler Pin Rule","Aim for the center of the green on 80% of approaches; ignore sucker pins.","Play 9 holes aiming dead center of every green regardless of flag position."],
+  ["Strategy","45. Never Miss on the Short Side","Always aim away from bunkers/water guarding a tucked pin to leave green to work with.","Identify the miss side before pulling a club on every Par 3."],
+  ["Strategy","46. Rory McIlroy 1-Hero-Shot Rule","Allow yourself max 1 risky hero shot per round; otherwise punch out sideways.","Track hero shots on the Live Round tab and keep it at 0 or 1."],
+  ["Strategy","47. First 3 Holes Conservative","Treat Holes 1–3 as warm-up holes; play middle of fairways and greens.","Start your next round with zero double bogeys through Hole 3."],
+  ["Strategy","48. Par 5 Three-Shot Blueprint","Play Par 5s backward from your favorite 70–90 yard wedge distance.","Lay up to your exact favorite wedge number instead of hitting risky 3-woods."],
+  ["Strategy","49. Eliminate Double Bogeys","Bogey is fine; double bogey kills rounds. Never follow a bad shot with a stupid one.","After any missed fairway, prioritize getting a clean putt for bogey."],
+  ["Strategy","50. Tee Box Angle Advantage","Tee up on the same side as the trouble to aim diagonally away from hazards.","If water is on the right, tee on the far right side and aim left-center."],
+  ["Mental","51. The 5-Second Commit Rule","Do all club and wind thinking behind the ball; swing within 5s of stepping in.","Train with the 5s Commit Timer on the range until pulling the trigger feels natural."],
+  ["Mental","52. 20-Second Pre-Shot Routine","Identical routine every shot: visualize, 1 practice swing, align, look, go.","Time 5 shots on the range to keep your full routine between 18–22 seconds."],
+  ["Mental","53. 10-Yard Post-Shot Box","Accept or analyze a bad shot before walking 10 yards; then let it go completely.","Take one deep exhale as you holster your club after every shot."],
+  ["Mental","54. Back-9 Hydration & Fuel","Cognitive fatigue causes late double bogeys; drink water and eat on Holes 9–14.","Set a reminder to drink water every 3 holes and eat protein at the turn."],
+  ["Mental","55. 50-Ball Purposeful Range Plan","10 wedges, 15 irons, 10 woods/driver, 15 simulated course holes—never mindlessly rake balls.","Complete this exact 50-ball sequence and log it in History & Backup."]
+];
+const LESSONS = RAW_LESSONS.map((r,i)=>({id:i+1,cat:r[0],t:r[1],b:r[2],drill:r[3]}));
+let doneL = JSON.parse(localStorage.getItem('fma_doneL')) || [];
+let openL = null;
+function toggleLessonOpen(id){ openL = (openL === id ? null : id); drawLessons(); }
+function toggleLessonDone(e, id){
+  e.stopPropagation();
+  doneL = doneL.includes(id) ? doneL.filter(x=>x!==id) : [...doneL, id];
+  localStorage.setItem('fma_doneL', JSON.stringify(doneL));
+  drawLessons();
+}
+function drawLessons(){
+  const q = document.getElementById('lSearch').value.toLowerCase();
+  const cat = document.getElementById('lCatFilter').value;
+  document.getElementById('lessonProgressPill').textContent = `${doneL.length}/55 Mastered`;
+  const filtered = LESSONS.filter(x => (cat === 'ALL' || x.cat === cat) && (x.t.toLowerCase().includes(q) || x.b.toLowerCase().includes(q) || x.drill.toLowerCase().includes(q)));
+  document.getElementById('lGrid').innerHTML = filtered.map(x=>{
+    const isDone = doneL.includes(x.id), isOpen = openL === x.id;
+    const vidQuery = encodeURIComponent("golf lesson " + x.t.replace(/^\d+\.\s*/, ""));
+    const vidUrl = `https://www.youtube.com/results?search_query=${vidQuery}`;
+    return `<div class="card lcard ${isDone?'done':''}" onclick="toggleLessonOpen(${x.id})">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span class="pill">${x.cat}</span>
+        <span style="font-size:.76rem;color:var(--mt)">${isOpen?'▲ Hide Drill':'▼ Tap for Drill'}</span>
+      </div>
+      <h3>${x.t}</h3>
+      <p style="font-size:.85rem;color:#dce8e0;margin-bottom:8px">${x.b}</p>
+      ${isOpen ? `<div class="al al-b" style="margin-bottom:8px"><b>Range Drill:</b> ${x.drill}</div>` : ''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <a href="${vidUrl}" target="_blank" rel="noopener" class="btn btn-sm btn-bl" onclick="event.stopPropagation()">▶ Watch Video</a>
+        <button class="btn btn-sm ${isDone?'btn-gn':''}" onclick="toggleLessonDone(event,${x.id})">${isDone?'✓ Mastered':'Mark Complete'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+const QUIZ=[
+  {q:'Ideal Driver tee height?',o:['0.5 inches','1.5 inches (half ball above crown)','2.5 inches'],a:1},
+  {q:'What % of amateur approach shots miss SHORT?',o:['25%','54%','80%'],a:1},
+  {q:'Ideal lag-putting miss distance?',o:['6 inches short','17 inches past the cup','3 feet past'],a:1},
+  {q:'Max risky hero shots allowed per round?',o:['Unlimited','1 per round','3 per nine'],a:1},
+  {q:'Maximum seconds at address before swinging?',o:['15 seconds','5 seconds','25 seconds'],a:1}
+];
+let qi=0,qs=0;
+function drawQuiz(){
+  const box=document.getElementById('qBox');
+  if(qi>=QUIZ.length){box.innerHTML=`<h3>Score: ${qs}/${QUIZ.length}</h3><button class="btn btn-gd" style="margin-top:8px" onclick="qi=0;qs=0;drawQuiz()">Retry</button>`;return;}
+  const it=QUIZ[qi];
+  box.innerHTML=`<h3>${it.q}</h3><div style="margin-top:10px">${it.o.map((x,i)=>`<button class="qopt" onclick="ansQ(${i},this)">${x}</button>`).join('')}</div>`;
+}
+function ansQ(c,b){
+  document.querySelectorAll('.qopt').forEach(x=>x.disabled=true);
+  if(c===QUIZ[qi].a){b.classList.add('ok');qs++;}else{b.classList.add('no');document.querySelectorAll('.qopt')[QUIZ[qi].a].classList.add('ok');}
+  setTimeout(()=>{qi++;drawQuiz();},900);
+}
+
+drawBag(); drawShots(); drawCourses(); fillHoleSel(); loadHole(); renderRound(); drawHist(); drawDots(); drawCam(); showMiss(); showLie(); drawLessons(); drawQuiz();
+</script>
+</body>
+</html>
