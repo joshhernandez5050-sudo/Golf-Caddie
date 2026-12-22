@@ -1,7 +1,7 @@
 // Newest version when online, saved copy when there's no signal
 const CACHE = 'golf-caddie';
-const FILES = ['./', 'index.html', 'manifest.json', 'icon.png'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
+const FILES = ['./', 'index.html', 'caddie.js', 'icon.png.png'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f))))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
